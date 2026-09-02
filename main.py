@@ -78,7 +78,9 @@ async def encode_link(request: Request, userlink: str = Form()):
     result = shortener(userlink)
 
     return templates.TemplateResponse(
-        "result.html", {"request": request, "result": result}
+        request=request,
+        name="result.html",
+        context={"result": result},
     )
 
 
