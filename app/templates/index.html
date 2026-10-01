@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title%}Home{% endblock %}
+
+{% block content %}
+<form action="result" method="post">
+    <h1>Long link:</h1>
+    <input name="userlink" id="userlink" type="text"> <br>
+    <input type="submit" value="Cut link" >
+</form>
+{% endblock %}
