@@ -20,14 +20,14 @@ async def root(request: Request):
     return templates.TemplateResponse(request=request, name="index.html")
 
 
-@router.post("/result")
+@router.post("/shorten")
 async def encode_link(
     request: Request,
-    userlink: str = Form(),
+    long_url: str = Form(),
     db: Session = Depends(get_db),
 ):
     try:
-        link_data = LinkCreate(long_url=userlink)
+        link_data = LinkCreate(long_url=long_url)
     except ValidationError:
         return templates.TemplateResponse(
             request=request,

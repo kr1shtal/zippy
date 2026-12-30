@@ -1,15 +1,51 @@
 {% extends "base.html" %}
 {% block title %}Links{% endblock %}
 {% block content %}
-  <h1>List of links:</h1>
-  {% for link in links %}
-    <ol>
-      <li><a href="http://localhost:8000/{{ link.short_url }}">{{ link.short_url }} - {{ link.long_url }}</a></li>
-    </ol>
-  {% endfor %}
-
+  <div class="w-full max-w-2xl py-10 flex flex-col gap-5">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight text-(--emerald-main)">All links</h1>
+        <p class="text-sm text-(--text-muted) mt-1">
+          {{ links|length }} shortened {{ "link" if links|length == 1 else "links" }}
+        </p>
+      </div>
+      <a href="/"
+         class="inline-flex items-center justify-center bg-(--emerald-main) text-(--bg-paper) text-sm font-medium px-4 py-2 rounded-lg shadow-xs hover:bg-(--emerald-hover) active:scale-[0.98] transition-all shrink-0">
+        + New link
+      </a>
+    </div>
+    {% if links %}
+      <ul class="bg-(--bg-surface) border border-(--border-sand) rounded-xl shadow-sm divide-y divide-(--border-sand)/70 overflow-hidden">
+        {% for link in links %}
+          <li class="flex items-center justify-between gap-4 px-5 py-4 hover:bg-(--bg-paper)/60 transition-colors">
+            <div class="min-w-0 flex-1">
+              <a href="/{{ link.short_url }}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="block font-semibold text-(--emerald-main) hover:underline underline-offset-4">
+                /{{ link.short_url }}
+              </a>
+              <p class="text-sm text-(--text-muted) truncate mt-0.5"
+                 title="{{ link.long_url }}">{{ link.long_url }}</p>
+            </div>
+            <span class="text-xs font-medium text-(--emerald-main) bg-(--bg-paper) border border-(--border-sand) px-2.5 py-1 rounded-md shrink-0">
+              {{ link.clicks }} {{ "click" if link.clicks == 1 else "clicks" }}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="bg-(--bg-surface) border border-(--border-sand) rounded-xl shadow-sm px-6 py-12 text-center">
+        <p class="text-(--text-muted)">No links yet.</p>
+        <a href="/"
+           class="inline-block mt-3 text-sm font-medium text-(--emerald-main) underline underline-offset-4 hover:text-(--emerald-hover)">
+          Create your first short link
+        </a>
+      </div>
+    {% endif %}
+  </div>
 {% endblock %}
-
 {% block footer %}
-  <a href="/">Home</a>
+  <a href="/"
+     class="hover:text-(--emerald-main) underline-offset-4 hover:underline transition-colors">Home</a>
 {% endblock %}

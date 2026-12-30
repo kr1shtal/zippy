@@ -1,9 +1,21 @@
-* {
-  margin: 0;
-  padding: 0;
-  background-color: lightblue;
+:root {
+  --bg-paper: #f5f2eb;
+  --bg-surface: #fffcf7;
+  --border-sand: #d6cfc2;
+  --emerald-main: #1b4332;
+  --emerald-hover: #143326;
+  --text-muted: #5c6b63;
 }
 
-body {
-  text-align: center;
+::selection {
+  background-color: var(--emerald-main);
+  color: var(--bg-paper);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--emerald-main);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-surface) inset;
+  transition: background-color 5000s ease-in-out 0s;
 }

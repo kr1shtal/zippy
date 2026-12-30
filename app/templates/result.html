@@ -1,6 +1,38 @@
 {% extends "base.html" %}
 {% block title %}Result{% endblock %}
 {% block content %}
-  <h1>Your shortened link:</h1>
-  <a href="{{ result }}">{{ result }}</a>
+  <div class="w-full max-w-lg flex flex-col items-center gap-4">
+    <div class="text-center mb-1">
+      <h1 class="text-2xl font-semibold tracking-tight text-(--emerald-main)">Your link is ready</h1>
+      <p class="text-sm text-(--text-muted) mt-1">Copy your shortened URL or open it directly.</p>
+    </div>
+    <div class="w-full flex items-center gap-2 p-1.5 bg-(--bg-surface) border border-(--border-sand) rounded-xl shadow-sm">
+      <svg class="w-5 h-5 ml-2.5 text-(--text-muted) shrink-0"
+           fill="none"
+           viewBox="0 0 24 24"
+           stroke="currentColor"
+           stroke-width="1.75">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+      </svg>
+      <a href="{{ result }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="flex-1 py-2.5 px-1 text-base font-medium text-(--emerald-main) hover:underline underline-offset-4 truncate min-w-0">
+        {{ result }}
+      </a>
+      <button type="button"
+              data-copy="{{ result }}"
+              class="inline-flex items-center justify-center bg-(--emerald-main) text-(--bg-paper) font-medium px-5 py-2.5 rounded-lg cursor-pointer shadow-xs hover:bg-(--emerald-hover) active:scale-[0.98] transition-all shrink-0">
+        Copy
+      </button>
+    </div>
+    <a href="/"
+       class="text-sm font-medium text-(--text-muted) hover:text-(--emerald-main) underline-offset-4 hover:underline transition-colors">
+      ← Shorten another link
+    </a>
+  </div>
+{% endblock %}
+{% block footer %}
+  <a href="/links"
+     class="hover:text-(--emerald-main) underline-offset-4 hover:underline transition-colors">All links</a>
 {% endblock %}
