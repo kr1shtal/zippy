@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Links{% endblock %}
+{% block content %}
+  <h1>List of links:</h1>
+  {% for link in links %}
+    <ol>
+      <li><a href="http://localhost:8000/{{ link.short_url }}">{{ link.short_url }} - {{ link.long_url }}</a></li>
+    </ol>
+  {% endfor %}
+
+{% endblock %}
+
+{% block footer %}
+  <a href="/">Home</a>
+{% endblock %}

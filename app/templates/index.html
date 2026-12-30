@@ -1,11 +1,15 @@
 {% extends "base.html" %}
-
-{% block title%}Home{% endblock %}
-
+{% block title %}Home{% endblock %}
 {% block content %}
-<form action="result" method="post">
+  <form action="result" method="post">
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
     <h1>Long link:</h1>
-    <input name="userlink" id="userlink" type="text"> <br>
-    <input type="submit" value="Cut link" >
-</form>
+    <input name="userlink" id="userlink" type="text">
+    <br>
+    <input type="submit" value="Cut link">
+  </form>
+{% endblock %}
+
+{% block footer %}
+  <a href="/links">List of links</a>
 {% endblock %}
